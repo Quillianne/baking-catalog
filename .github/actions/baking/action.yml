@@ -1,0 +1,14 @@
+name: Build the baking tool
+description: Puts `baking` in the current folder, from the commit in `.github/baking-commit`
+
+runs:
+  using: composite
+  steps:
+    # Never from a cache: the code of plugins runs in other jobs, which could
+    # have written to it.
+    - shell: bash
+      run: |
+        commit=$(tr -d '[:space:]' < .github/baking-commit)
+        cargo install baking --locked --rev "$commit" --root "$RUNNER_TEMP/tool" \
+          --git https://github.com/Quillianne/BakingCore
+        cp "$RUNNER_TEMP"/tool/bin/baking* .

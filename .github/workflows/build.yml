@@ -1,0 +1,91 @@
+# Finds what is not published yet, and builds it. This runs the code of plugins,
+# so nothing here may have a secret or the right to write.
+name: Build
+
+on:
+  workflow_call:
+    outputs:
+      plugins:
+        description: The plugins that were built, as a JSON list
+        value: ${{ jobs.plan.outputs.plugins }}
+
+permissions:
+  contents: read
+
+jobs:
+  tool:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/baking
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tool-${{ matrix.os }}
+          path: baking*
+          if-no-files-found: error
+
+  plan:
+    needs: tool
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plugins: ${{ steps.check.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tool-ubuntu-latest
+      - run: scripts/get-index.sh
+      - id: check
+        run: |
+          chmod +x baking
+          ./baking catalog check . ${INDEX:+--index "$INDEX"}
+          echo "plugins=$(./baking catalog check . ${INDEX:+--index "$INDEX"} --json)" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: plan
+    if: needs.plan.outputs.plugins != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.plan.outputs.plugins) }}
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      PLUGIN: ${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tool-${{ matrix.os }}
+      - run: scripts/get-index.sh
+      # The whole plugin on Linux, and its program only on Windows.
+      - if: runner.os == 'Linux'
+        run: |
+          chmod +x baking
+          ./baking catalog build "$PLUGIN" . ${INDEX:+--index "$INDEX"} --summary "$GITHUB_STEP_SUMMARY"
+      - if: runner.os == 'Windows'
+        run: ./baking.exe catalog build "$PLUGIN" . ${INDEX:+--index "$INDEX"} --only-programs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ runner.os }}-${{ matrix.plugin }}
+          path: packages
+          if-no-files-found: ignore
