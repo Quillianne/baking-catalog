@@ -1,0 +1,57 @@
+# BakingCore catalogue
+
+The plugins that can be installed from [BakingCore](https://github.com/Quillianne/BakingCore).
+Someone other than their author read their source code. This repository builds
+them from that code, and signs the list that the app trusts.
+
+A plugin can do anything on your computer, like any program. Reviewing lowers the
+risk without removing it: malicious code can be well hidden, in a dependency for
+example.
+
+## Propose a plugin
+
+Read [the rules](RULES.md) first. Your code must be in a public repository on
+GitHub.
+
+1. In your plugin, run `baking check` and `baking pack`, then push your work.
+2. Here, add the file `plugins/<identifier of the plugin>.json`:
+
+   ```json
+   {
+     "repository": "https://github.com/you/your-plugin",
+     "commit": "the 40 characters given by `git rev-parse HEAD`"
+   }
+   ```
+
+   If the plugin is not at the root of the repository, add
+   `"folder": "path/to/plugin"`.
+3. Open a pull request, with one plugin only.
+
+The checks build the plugin and start it. Then someone reads the code. Once the
+pull request is merged, the app offers the plugin within six hours.
+
+**For an update**, raise the version in `baking.json` and change `commit`. Every
+update is read, even a small one.
+
+## Report a plugin
+
+If a plugin is dangerous, open an issue. If saying so in public would help someone
+abuse it, use "Report a vulnerability" in the Security tab instead.
+
+## What is in here
+
+| | |
+| --- | --- |
+| `plugins` | The reviewed commit of each plugin |
+| `revoked.json` | The versions that the app stops, and why |
+| `public-keys.txt` | The keys that sign the index |
+| `RULES.md` | What a plugin must respect |
+| `docs/reviewing.md` | For those who review |
+| `docs/setup.md` | For those who run the catalogue |
+| `scripts/try.sh` | The whole catalogue on one computer, for tests |
+
+The branch `index` holds the signed index, and the releases hold the packages.
+
+## Licence
+
+GPL-3.0-or-later, see [LICENSE](LICENSE). Each plugin has its own licence.
