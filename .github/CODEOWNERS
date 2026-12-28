@@ -1,0 +1,4 @@
+# What decides how plugins are checked, built and signed.
+/.github/ @Quillianne
+/scripts/ @Quillianne
+/public-keys.txt @Quillianne
