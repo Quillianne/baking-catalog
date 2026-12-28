@@ -1,0 +1,56 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - revoked.json
+      - public-keys.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, since each index follows the previous one.
+concurrency:
+  group: publish
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  # Has the secret key, so it never runs the code of a plugin.
+  sign:
+    needs: build
+    # Also when there was nothing to build, for a revocation.
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Built again: a plugin could have replaced the one of the other jobs.
+      - uses: ./.github/actions/baking
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Linux-*
+          path: packages/linux
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: Windows-*
+          path: packages/windows
+          merge-multiple: true
+      - run: scripts/get-index.sh
+      - run: |
+          ./baking catalog publish . ${INDEX:+--index "$INDEX"} \
+            --packages packages/linux --packages packages/windows \
+            --address "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/{name}/{name}.baking"
+        env:
+          BAKING_CATALOG_KEY: ${{ secrets.BAKING_CATALOG_KEY }}
+      - run: scripts/release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
