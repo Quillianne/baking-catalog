@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Puts the packages in releases, then the index in the branch `index`. In this
+# order, so that the index never mentions a package that is not there.
+set -euo pipefail
+
+if [ ! -f published/index.json ]; then
+  echo "The index is the same"
+  exit
+fi
+
+shopt -s nullglob
+for package in published/packages/*.baking; do
+  name=$(basename "$package" .baking)
+  # It exists if an earlier attempt stopped halfway.
+  if ! gh release view "$name" > /dev/null 2>&1; then
+    gh release create "$name" --title "$name" --latest=false \
+      --notes "Built from the reviewed code. Install it from BakingCore."
+  fi
+  gh release upload "$name" "$package" --clobber
+done
+
+file=$(git hash-object -w published/index.json)
+tree=$(printf '100644 blob %s\tindex.json\n' "$file" | git mktree)
+parent=()
+if git ls-remote --exit-code origin refs/heads/index > /dev/null; then
+  git fetch --quiet --depth=1 origin refs/heads/index
+  parent=(-p "$(git rev-parse FETCH_HEAD)")
+fi
+export GIT_AUTHOR_NAME="github-actions[bot]"
+export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+commit=$(git commit-tree "$tree" "${parent[@]}" -m "Publish the index")
+git push origin "$commit:refs/heads/index"
