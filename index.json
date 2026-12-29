@@ -1,9 +1,9 @@
 {
-  "index": "{\"format\":1,\"number\":1,\"plugins\":{},\"revoked\":[]}",
+  "index": "{\"format\":1,\"number\":2,\"plugins\":{\"baking.overlay-editor\":{\"repository\":\"https://github.com/Quillianne/baking-plugin-overlay-editor\",\"releases\":[{\"version\":\"1.0.0\",\"commit\":\"49c824e1b9dbe9c9eaa482f9b0e107ce600ad6e0\",\"published\":1798548792,\"package\":{\"url\":\"https://github.com/Quillianne/baking-catalog/releases/download/baking.overlay-editor-1.0.0/baking.overlay-editor-1.0.0.baking\",\"size\":222311,\"sha256\":\"02a6431e57ee556f9ab95c5b52e8b552187cfef72bd8775b9f4997ef84f762c7\"},\"api\":1,\"name\":\"Overlay Editor\",\"description\":\"Build overlays with the mouse and show them in OBS or above the game.\",\"author\":\"Quillianne\",\"license\":\"GPL-3.0-or-later\",\"process\":true,\"provides\":[{\"name\":\"baking.overlay-editor\",\"version\":\"1.1\"},{\"name\":\"baking.scenes\",\"version\":\"1.2\"}]}]}},\"revoked\":[]}",
   "signatures": [
     {
       "key": "2e2a4848bc0f643d89f88e63875fad0acf21ff1e1a3a06b31a269cbec605fec8",
-      "signature": "3562affc9195a7e5e2883ddd919dd85eb826b3dd6041b94d891128dbca2455bdbdb97b16b4a91a54292111e391a2c47191c2f65289c6ce84c89342f8c25bef0c"
+      "signature": "5797670267dba3153e26060e2ef570486085ca1a7b95ec14cd75e5862dbde8e25a0a1a9fb84c2f0fd98655f106f8dd70bcbca268860947f5a370233e58352908"
     }
   ]
 }
