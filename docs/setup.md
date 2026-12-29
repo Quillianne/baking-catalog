@@ -21,7 +21,8 @@ protect the key before it is there.
    With one person, whoever takes this account can publish anything, and nobody else
    can stop it.
 2. **BakingCore is public**, and `.github/baking-commit` holds a commit of its main
-   branch. The catalogue builds the `baking` tool from it.
+   branch. The catalogue downloads the `baking` tool that was built from it, and
+   refuses it if its digest is not in `.github/baking.sha256`.
 3. **This repository is public**, with these settings:
    - in *Environments*, `signing`: yourself as required reviewer, *Prevent
      self-review* off since you are alone, administrators not allowed to bypass the
@@ -90,5 +91,9 @@ users to update the app by hand.
 
 ## Update the tool
 
-Change `.github/baking-commit`, and read what changed in BakingCore as for a
-plugin: this code runs next to the key.
+1. Read what changed in BakingCore since the commit in `.github/baking-commit`, as for
+   a plugin: this code runs next to the key.
+2. In the *Actions* of BakingCore, run *Tool* on `main`. It publishes the tool as
+   `tool-<commit>`.
+3. In one pull request, write this commit in `.github/baking-commit`, and in
+   `.github/baking.sha256` the digests that the page of the run shows.

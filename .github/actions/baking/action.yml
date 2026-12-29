@@ -1,14 +1,23 @@
-name: Build the baking tool
-description: Puts `baking` in the current folder, from the commit in `.github/baking-commit`
+name: Get the baking tool
+description: Puts `baking` in the current folder, already built from the commit in `.github/baking-commit`
 
 runs:
   using: composite
   steps:
-    # Never from a cache: the code of plugins runs in other jobs, which could
-    # have written to it.
+    # Never from a cache nor from another job: the code of plugins runs there, and
+    # could have changed it. The digests refuse any file but the expected one.
     - shell: bash
       run: |
         commit=$(tr -d '[:space:]' < .github/baking-commit)
-        cargo install baking --locked --rev "$commit" --root "$RUNNER_TEMP/tool" \
-          --git https://github.com/Quillianne/BakingCore
-        cp "$RUNNER_TEMP"/tool/bin/baking* .
+        if [ "$RUNNER_OS" = Windows ]; then
+          file=baking-windows-x86_64.exe tool=baking.exe
+        else
+          file=baking-linux-x86_64 tool=baking
+        fi
+        curl --fail --silent --show-error --location --retry 6 --output "$file" \
+          "https://github.com/Quillianne/BakingCore/releases/download/tool-$commit/$file"
+        # Fails too if there is no digest for this file. On Windows, git adds a
+        # carriage return to each line.
+        tr -d '\r' < .github/baking.sha256 | grep " $file\$" | sha256sum --check --strict
+        mv "$file" "$tool"
+        chmod +x "$tool"
