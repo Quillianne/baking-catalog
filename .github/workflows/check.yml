@@ -13,3 +13,16 @@ concurrency:
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+
+  # The one that the rule of `main` asks for, since the others depend on the
+  # plugins. It must fail when they do: GitHub accepts a job that was skipped.
+  checked:
+    name: Checked
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.build.result }}
