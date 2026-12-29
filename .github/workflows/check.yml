@@ -14,15 +14,30 @@ jobs:
   build:
     uses: ./.github/workflows/build.yml
 
+  # Also when there is no plugin to build, which is when the tool changes.
+  tool:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/baking
+      - run: ./baking --version
+
   # The one that the rule of `main` asks for, since the others depend on the
   # plugins. It must fail when they do: GitHub accepts a job that was skipped.
   checked:
     name: Checked
-    needs: build
+    needs: [build, tool]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: test "$RESULT" = success
+      - run: test "$BUILD $TOOL" = "success success"
         env:
-          RESULT: ${{ needs.build.result }}
+          BUILD: ${{ needs.build.result }}
+          TOOL: ${{ needs.tool.result }}
