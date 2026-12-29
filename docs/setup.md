@@ -5,7 +5,7 @@
 With the `baking` tool installed, and plugins whose work is committed:
 
 ```sh
-scripts/try.sh /tmp/shop ../baking-plugin-overlay ../baking-plugin-elements
+scripts/try.sh /tmp/shop ../baking-plugin-overlay-editor ../baking-plugin-elements
 ```
 
 This builds them as the catalogue would, with a key made for the test. It gives
