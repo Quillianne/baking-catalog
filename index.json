@@ -1,0 +1,9 @@
+{
+  "index": "{\"format\":1,\"number\":1,\"plugins\":{},\"revoked\":[]}",
+  "signatures": [
+    {
+      "key": "2e2a4848bc0f643d89f88e63875fad0acf21ff1e1a3a06b31a269cbec605fec8",
+      "signature": "3562affc9195a7e5e2883ddd919dd85eb826b3dd6041b94d891128dbca2455bdbdb97b16b4a91a54292111e391a2c47191c2f65289c6ce84c89342f8c25bef0c"
+    }
+  ]
+}
