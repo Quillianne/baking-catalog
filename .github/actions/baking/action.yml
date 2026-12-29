@@ -16,7 +16,8 @@ runs:
         fi
         curl --fail --silent --show-error --location --retry 3 --output "$file" \
           "https://github.com/Quillianne/BakingCore/releases/download/tool-$commit/$file"
-        # Fails too if there is no digest for this file.
-        grep "[ *]$file\$" .github/baking.sha256 | sha256sum --check --strict
+        # Fails too if there is no digest for this file. On Windows, git adds a
+        # carriage return to each line.
+        tr -d '\r' < .github/baking.sha256 | grep " $file\$" | sha256sum --check --strict
         mv "$file" "$tool"
         chmod +x "$tool"
