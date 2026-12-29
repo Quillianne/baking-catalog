@@ -1,8 +1,15 @@
 # Review a plugin
 
-Nobody reviews their own plugin, those of the project included. When in doubt, ask
-the author or another reviewer. An honest "I don't know" is worth more than an
-approval.
+When in doubt, ask the author. An honest "I don't know" is worth more than an
+approval, and nothing obliges you to accept a plugin.
+
+**With one reviewer**, the plugins of the project have no second reader, and the
+README and the app say so. Read them again from the pull request all the same, with
+the list below, and not on the day you wrote them. This exception is for `baking.`
+plugins only.
+
+**As soon as there are two**, nobody reviews their own plugin, those of the project
+included. [Run the catalogue](setup.md#when-someone-joins) tells what to change.
 
 ## Before reading
 
@@ -42,8 +49,12 @@ Read the commit that the summary links to, not the main branch.
 
 ## Then
 
-Approve, and merge once the checks are green. The publication needs the approval
-of the `signing` environment, then takes about fifteen minutes.
+Merge once the checks are green: this is what accepts the plugin. GitHub does not let
+you approve your own pull request, and does not ask for it here.
+
+The workflow **Publish** then builds the plugin again and waits. Open it, check that
+it is for what you just merged, and approve the `signing` environment. Never approve
+a publication that you did not expect.
 
 ## Stop a version
 
@@ -63,7 +74,7 @@ published again under another number.
    ]
    ```
 
-2. Merge. The app stops the plugin the next time it reads the index: when it
+2. Merge, and approve the publication. The app stops the plugin the next time it reads the index: when it
    starts, or within six hours.
 3. Remove the file of the plugin from `plugins` if its author can no longer be
    trusted.

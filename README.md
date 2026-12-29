@@ -1,8 +1,12 @@
 # BakingCore catalogue
 
 The plugins that can be installed from [BakingCore](https://github.com/Quillianne/BakingCore).
-Someone other than their author read their source code. This repository builds
-them from that code, and signs the list that the app trusts.
+Their source code was read before they entered it. This repository builds them from
+that code, and signs the list that the app trusts.
+
+One person reviews for now. They read the plugins of others, so two people know that
+code. The plugins of the project, whose identifier starts with `baking.`, are their
+own: nobody else read them.
 
 A plugin can do anything on your computer, like any program. Reviewing lowers the
 risk without removing it: malicious code can be well hidden, in a dependency for
