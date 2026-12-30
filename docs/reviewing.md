@@ -36,6 +36,8 @@ Read the commit that the summary links to, not the main branch.
 - **The game**: nothing opens its process nor its memory.
 - **Functions marked `"scene": true`**: the address of a scene can be seen on a
   stream, so these must be harmless in the hands of a stranger.
+- **The README** and its pictures, which the app shows: they are true, and their links
+  go where they say.
 - **`access`** says all of this, in words that users understand.
 
 ## Dependencies
