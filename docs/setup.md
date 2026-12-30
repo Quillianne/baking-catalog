@@ -80,6 +80,14 @@ key than the approval of `signing`, which the same account gives.
 Plugins built in the same run are not protected from each other. This is why a
 pull request holds only one.
 
+The app shows the README of plugins, which strangers write. `baking` takes it from the
+reviewed commit before the build, only as Markdown and pictures of known kinds. The
+index is signed with its digest, and the app checks both again.
+
+The numbers of downloads are not signed. The workflow `downloads.yml` writes them in
+a branch of their own, without the key, and the app only shows them. GitHub stops it
+when nothing changed here for 60 days: start it again in *Actions*.
+
 ## Change the key
 
 The index can be signed by several keys. Put both in `BAKING_CATALOG_KEY` and in

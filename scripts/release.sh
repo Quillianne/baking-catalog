@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Puts the packages in releases, then the index in the branch `index`. In this
+# Puts the packages in releases with their README, then the index in the branch `index`. In this
 # order, so that the index never mentions a package that is not there.
 set -euo pipefail
 
@@ -9,14 +9,17 @@ if [ ! -f published/index.json ]; then
 fi
 
 shopt -s nullglob
-for package in published/packages/*.baking; do
-  name=$(basename "$package" .baking)
-  # It exists if an earlier attempt stopped halfway.
+for file in published/packages/*.baking published/packages/*.readme.json; do
+  name=$(basename "$file")
+  name=${name%.baking}
+  name=${name%.readme.json}
+  # It exists if an earlier attempt stopped halfway, and for the README of a
+  # package that was published without it.
   if ! gh release view "$name" > /dev/null 2>&1; then
     gh release create "$name" --title "$name" --latest=false \
       --notes "Built from the reviewed code. Install it from BakingCore."
   fi
-  gh release upload "$name" "$package" --clobber
+  gh release upload "$name" "$file" --clobber
 done
 
 file=$(git hash-object -w published/index.json)

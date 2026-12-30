@@ -32,6 +32,7 @@ them are the only protection of users.
 
 - The identifier starts with your name or pseudonym, such as `author.plugin`, and
   never changes. `baking.` is for the plugins of the project.
+- The app shows the README, so it is written for users and says what the plugin does.
 - The name and the pictures do not suggest that the plugin comes from someone
   else, Psyonix and Epic Games included.
 - You choose the licence. Being public does not make your code free to reuse. By

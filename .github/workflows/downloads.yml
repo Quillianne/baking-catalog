@@ -1,0 +1,35 @@
+# Counts the downloads of each plugin once a day. The numbers have a branch of
+# their own, so that this never meets a publication, and it has no key.
+name: Downloads
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: downloads
+
+jobs:
+  count:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/count-downloads.sh > downloads.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Always a single commit: the numbers of the past are of no use.
+      - run: |
+          file=$(git hash-object -w downloads.json)
+          tree=$(printf '100644 blob %s\tdownloads.json\n' "$file" | git mktree)
+          export GIT_AUTHOR_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit=$(git commit-tree "$tree" -m "Count the downloads")
+          git push --force origin "$commit:refs/heads/downloads"

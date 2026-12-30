@@ -34,6 +34,17 @@ GitHub.
 The checks build the plugin and start it. Then someone reads the code. Once the
 pull request is merged, the app offers the plugin within six hours.
 
+**The page of your plugin in the app** is the `README.md` that is next to
+`baking.json`, at the commit you give, with its pictures:
+
+- PNG, JPEG, WebP or GIF files from the folder of the plugin: 2 MiB each, 12 of
+  them and 6 MiB in all. The app never shows SVG files nor pictures of other sites.
+- No HTML, which the app leaves out. A link opens the browser, once the user saw
+  where it goes.
+
+`baking check` tells what will not be shown. Without a README, the page only has the
+`description` of `baking.json`.
+
 **For an update**, raise the version in `baking.json` and change `commit`. Every
 update is read, even a small one.
 
@@ -54,7 +65,9 @@ abuse it, use "Report a vulnerability" in the Security tab instead.
 | `docs/setup.md` | For those who run the catalogue |
 | `scripts/try.sh` | The whole catalogue on one computer, for tests |
 
-The branch `index` holds the signed index, and the releases hold the packages.
+The branch `index` holds the signed index, and the releases hold the packages and
+their README. The branch `downloads` holds how many times each plugin was downloaded,
+counted once a day by GitHub, updates and our own checks included.
 
 ## Licence
 
