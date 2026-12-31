@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Puts the packages in releases with their README, then the index in the branch `index`. In this
-# order, so that the index never mentions a package that is not there.
+# order, so that the index never mentions a package that is not there. The covers go in
+# the same commit as the index.
 set -euo pipefail
 
 if [ ! -f published/index.json ]; then
@@ -23,7 +24,10 @@ for file in published/packages/*.baking published/packages/*.readme.json; do
 done
 
 file=$(git hash-object -w published/index.json)
-tree=$(printf '100644 blob %s\tindex.json\n' "$file" | git mktree)
+covers=$(for cover in published/covers/*; do
+  printf '100644 blob %s\t%s\n' "$(git hash-object -w "$cover")" "$(basename "$cover")"
+done | git mktree)
+tree=$(printf '100644 blob %s\tindex.json\n040000 tree %s\tcovers\n' "$file" "$covers" | git mktree)
 parent=()
 if git ls-remote --exit-code origin refs/heads/index > /dev/null; then
   git fetch --quiet --depth=1 origin refs/heads/index

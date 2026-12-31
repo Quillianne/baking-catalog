@@ -16,6 +16,7 @@ target=$(cd "$1" && pwd)
 shift
 
 mkdir -p "$target/catalog/plugins"
+mkdir -p "$target/catalog/covers"
 cp "$root/revoked.json" "$target/catalog/"
 "$baking" catalog key "$target/test.key" > "$target/catalog/public-keys.txt" 2> /dev/null
 
@@ -30,6 +31,9 @@ for repository in "$@"; do
   count=$((count + 1))
   printf '{\n  "repository": "%s",\n  "commit": "%s"\n}\n' \
     "$address" "$(git -C "$path" rev-parse HEAD)" > "$target/catalog/plugins/$id.json"
+  for cover in "$root/covers/$id".*; do
+    if [ -f "$cover" ]; then cp "$cover" "$target/catalog/covers/"; fi
+  done
   plugins+=("$id")
 done
 export GIT_CONFIG_COUNT=$count
