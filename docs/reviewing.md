@@ -15,7 +15,8 @@ included. [Run the catalogue](setup.md#when-someone-joins) tells what to change.
 
 - The checks succeed. Their summary gives links to the code, and for an update, to
   what changed since the last version.
-- The pull request changes a single file, in `plugins`.
+- The pull request changes a single file in `plugins`, and at most the picture of the same
+  plugin in `covers`.
 - The author of the pull request can write to the repository of the plugin. If
   not, ask them to prove that they are its author.
 - If the summary says that the repository changed, find out why before anything
@@ -36,6 +37,8 @@ Read the commit that the summary links to, not the main branch.
 - **The game**: nothing opens its process nor its memory.
 - **Functions marked `"scene": true`**: the address of a scene can be seen on a
   stream, so these must be harmless in the hands of a stranger.
+- **The cover**, which everyone sees in the list: it shows the plugin, and nothing that
+  suggests another author.
 - **The README** and its pictures, which the app shows: they are true, and their links
   go where they say.
 - **`access`** says all of this, in words that users understand.
