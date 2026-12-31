@@ -45,6 +45,11 @@ pull request is merged, the app offers the plugin within six hours.
 `baking check` tells what will not be shown. Without a README, the page only has the
 `description` of `baking.json`.
 
+**The picture in the list** is optional: add `covers/<identifier of the plugin>.webp`
+here, or `.png` or `.jpg`, in 16:9, from 640 × 360 to 1920 × 1080 pixels and 300 KiB at
+most. It is shown small, so prefer one detail of the plugin to a whole window. It can
+change without a new version. Without it, the app shows a plain field.
+
 **For an update**, raise the version in `baking.json` and change `commit`. Every
 update is read, even a small one.
 
@@ -58,6 +63,7 @@ abuse it, use "Report a vulnerability" in the Security tab instead.
 | | |
 | --- | --- |
 | `plugins` | The reviewed commit of each plugin |
+| `covers` | The picture of each plugin in the list of the app |
 | `revoked.json` | The versions that the app stops, and why |
 | `public-keys.txt` | The keys that sign the index |
 | `RULES.md` | What a plugin must respect |
@@ -65,8 +71,8 @@ abuse it, use "Report a vulnerability" in the Security tab instead.
 | `docs/setup.md` | For those who run the catalogue |
 | `scripts/try.sh` | The whole catalogue on one computer, for tests |
 
-The branch `index` holds the signed index, and the releases hold the packages and
-their README. The branch `downloads` holds how many times each plugin was downloaded,
+The branch `index` holds the signed index and the covers, and the releases hold the
+packages and their README. The branch `downloads` holds how many times each plugin was downloaded,
 counted once a day by GitHub, updates and our own checks included.
 
 ## Licence
